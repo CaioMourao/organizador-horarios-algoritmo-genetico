@@ -8,9 +8,11 @@ A pontuação prioriza conflitos de professor, currículo, sala e indisponibilid
 
 Use Python 3.10 ou superior. Na raiz do repositório, execute o exemplo abaixo para gerar uma grade com o recorte de 10 disciplinas do Comp01.
 
-```sh
-python -c "import json; from pathlib import Path; from motor import resolver; instancia = json.loads(Path('dados/comp01-10.json').read_text(encoding='utf-8')); resultado = resolver(instancia, 'genetico'); print(len(resultado['grade']), resultado['aptidao'])"
+```powershell
+py -3 exec.py
 ```
+
+Se o comando `py` não estiver disponível, use `python exec.py`.
 
 A saída esperada é `52 [0, 13]`. São 52 aulas, zero conflitos obrigatórios e 13 pontos de penalidade por preferências.
 
