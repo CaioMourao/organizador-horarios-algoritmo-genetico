@@ -1,0 +1,370 @@
+<header class="topo">
+  <div class="marca">
+    <span class="icone-grade" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Grade Acadêmica
+  </div>
+  <span class="campus">UFC <span>/</span> Campus Crateús</span>
+</header>
+<main>
+  <div class="cabecalho">
+    <div>
+      <p class="rotulo">Inteligência Artificial · Tema 3</p>
+      <h1>Organizador de horários</h1>
+    </div>
+    <nav aria-label="Área de trabalho">
+      <button type="button" (click)="historico = false" [attr.aria-pressed]="!historico">
+        Planejamento</button
+      ><button type="button" (click)="abrirHistorico()" [attr.aria-pressed]="historico">
+        Histórico
+      </button>
+    </nav>
+  </div>
+  @if (!historico) {
+    <div class="layout">
+      <aside class="painel config">
+        <h2>Configurar execução</h2>
+        <form (ngSubmit)="executar()" #form="ngForm" ngNativeValidate>
+          <label for="dataset">Instância</label
+          ><p-select
+            inputId="dataset"
+            name="recorte"
+            [(ngModel)]="recorte"
+            (onChange)="carregarEntrada()"
+            [options]="recortes"
+            optionLabel="nome"
+            optionValue="valor"
+            fluid
+          />
+          @if (recorte === "importado") {
+            <label for="upload">Arquivo ECTT</label
+            ><input id="upload" type="file" accept=".ectt,.txt" (change)="importar($event)" />
+          }
+          <label for="method">Método</label
+          ><p-select
+            inputId="method"
+            name="metodo"
+            [(ngModel)]="metodo"
+            [options]="opcoesMetodo"
+            optionLabel="nome"
+            optionValue="valor"
+            fluid
+          />
+          <div class="dupla">
+            <div>
+              <label for="pop">População</label
+              ><input
+                pInputText
+                id="pop"
+                name="pop"
+                type="number"
+                min="2"
+                max="64"
+                required
+                [(ngModel)]="parametros.pop"
+                [disabled]="metodo === 'guloso'"
+              />
+            </div>
+            <div>
+              <label for="gens">Gerações</label
+              ><input
+                pInputText
+                id="gens"
+                name="gens"
+                type="number"
+                min="1"
+                max="200"
+                required
+                [(ngModel)]="parametros.geracoes"
+                [disabled]="metodo === 'guloso'"
+              />
+            </div>
+            <div>
+              <label for="rate">Mutação</label
+              ><input
+                pInputText
+                id="rate"
+                name="rate"
+                type="number"
+                min="0"
+                max="1"
+                step=".01"
+                required
+                [(ngModel)]="parametros.mutacao"
+                [disabled]="metodo !== 'genetico'"
+              />
+            </div>
+            <div>
+              <label for="seed">Semente</label
+              ><input
+                pInputText
+                id="seed"
+                name="seed"
+                type="number"
+                required
+                [(ngModel)]="parametros.semente"
+                [disabled]="metodo === 'guloso'"
+              />
+            </div>
+          </div>
+          <details class="bloqueios">
+            <summary>Indisponibilidades adicionais</summary>
+            @if (entrada; as i) {
+              <label for="course">Disciplina</label
+              ><select id="course" name="course" [(ngModel)]="curso">
+                @for (c of cursos; track c) {
+                  <option [ngValue]="c">{{ c }}</option>
+                }
+              </select>
+              <div class="dupla">
+                <div>
+                  <label for="day">Dia</label
+                  ><select id="day" name="day" [(ngModel)]="diaBloqueio">
+                    @for (d of seq(i.dias); track d) {
+                      <option [ngValue]="d">Dia {{ d + 1 }}</option>
+                    }
+                  </select>
+                </div>
+                <div>
+                  <label for="period">Período</label
+                  ><select id="period" name="period" [(ngModel)]="periodoBloqueio">
+                    @for (p of seq(i.periodos); track p) {
+                      <option [ngValue]="p">P{{ p + 1 }}</option>
+                    }
+                  </select>
+                </div>
+              </div>
+              <button pButton type="button" severity="secondary" size="small" (click)="bloquear()">
+                Bloquear período
+              </button>
+              <ul>
+                @for (b of bloqueios; track b) {
+                  <li>
+                    {{ b[0] }} · D{{ b[1] + 1 }} / P{{ b[2] + 1 }}
+                    <button type="button" (click)="bloqueios.splice($index, 1); conferencia = ''">
+                      Remover
+                    </button>
+                  </li>
+                }
+              </ul>
+            }
+          </details>
+          <button
+            pButton
+            class="gerar"
+            type="submit"
+            [disabled]="!entrada || gerando || form.invalid === true"
+          >
+            {{ gerando ? "Calculando…" : "Gerar horário" }} <span aria-hidden="true">→</span>
+          </button>
+          @if (aviso) {
+            <p role="status" class="aviso">{{ aviso }}</p>
+          }
+        </form>
+      </aside>
+      <section class="painel resultado">
+        @if (atual; as r) {
+          <div class="linha">
+            <div>
+              <p class="rotulo">Execução {{ r.id }}</p>
+              <h2>Grade semanal</h2>
+            </div>
+            <button
+              pButton
+              type="button"
+              severity="secondary"
+              [outlined]="true"
+              size="small"
+              (click)="exportar()"
+            >
+              Exportar JSON <span aria-hidden="true">↓</span>
+            </button>
+          </div>
+          <p class="contexto">
+            {{ r.instancia.nome }} · {{ metodos[r.metodo] }} ·
+            {{
+              r.metodo === "guloso"
+                ? "determinístico"
+                : "semente
+        " + r.parametros.semente
+            }}
+          </p>
+          <div class="metricas">
+            <div>
+              <span>Situação</span
+              ><p-tag
+                [severity]="r.auditoria.viavel ? 'success' : 'danger'"
+                [value]="r.auditoria.viavel ? 'Viável' : 'Sem solução viável'"
+              />
+            </div>
+            <div>
+              <span>Violações obrigatórias</span><strong>{{ r.auditoria.conflitos }}</strong>
+            </div>
+            <div>
+              <span>Penalidade de preferências</span><strong>{{ r.auditoria.penalidade }}</strong>
+            </div>
+          </div>
+          <div class="linha dias">
+            <div class="dias-opcoes" role="group" aria-label="Exibir dia">
+              @for (d of seq(r.instancia.dias); track d) {
+                <button type="button" [attr.aria-pressed]="dia === d" (click)="mudarDia(d)">
+                  Dia {{ d + 1 }}
+                </button>
+              }
+            </div>
+            <small>{{ r.grade.length }} aulas · {{ salas.length }} salas</small>
+          </div>
+          <div class="rolar">
+            <table class="grade" aria-label="Grade por período e sala">
+              <thead>
+                <tr>
+                  <th scope="col">Período</th>
+                  @for (s of salas; track s) {
+                    <th scope="col">{{ s }}</th>
+                  }
+                </tr>
+              </thead>
+              <tbody>
+                @for (linha of grade; track $index; let p = $index) {
+                  <tr>
+                    <th scope="row">P{{ p + 1 }}</th>
+                    @for (celula of linha; track $index) {
+                      <td>
+                        @for (a of celula; track $index) {
+                          <div class="aula" [class.conflito]="a.conflito">
+                            <b>{{ a.curso }}</b
+                            ><small>Aula {{ a.aula }} · {{ a.professor }}</small>
+                            @if (a.conflito) {
+                              <small>Conflito</small>
+                            }
+                          </div>
+                        } @empty {
+                          <span class="vazio">—</span>
+                        }
+                      </td>
+                    }
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+          <details open>
+            <summary>Conflitos e preferências</summary>
+            <div class="dupla auditoria">
+              <div>
+                <h3>Obrigatórias</h3>
+                @for (x of r.auditoria.obrigatorias | keyvalue; track x.key) {
+                  <div>
+                    {{ nomes[x.key] }} <b>{{ x.value }}</b>
+                  </div>
+                }
+              </div>
+              <div>
+                <h3>Preferências · contagens brutas</h3>
+                @for (x of r.auditoria.preferencias | keyvalue; track x.key) {
+                  <div>
+                    {{ nomes[x.key] }} <b>{{ x.value }}</b>
+                  </div>
+                }
+              </div>
+            </div>
+            @if (!r.auditoria.viavel) {
+              <p class="aviso">
+                O método não encontrou solução viável neste orçamento. A busca limitada, por si só, não
+                prova inexistência.
+              </p>
+              <ul>
+                @for (s of r.auditoria.detalhes; track $index) {
+                  <li>{{ s }}</li>
+                }
+              </ul>
+            }
+          </details>
+          <details open>
+            <summary>Evolução da aptidão</summary>
+            @if (r.curva.length > 1) {
+              <div class="dupla graficos">
+                <grade-curva
+                  [pontos]="r.curva"
+                  campo="conflitos"
+                  titulo="Violações obrigatórias"
+                /><grade-curva
+                  [pontos]="r.curva"
+                  campo="penalidade"
+                  titulo="Penalidade de preferências"
+                />
+              </div>
+            }
+            <p class="contexto">
+              {{ r.avaliacoes }} avaliações completas · {{ r.segundos.toFixed(3) }} s de busca.
+            </p>
+          </details>
+          <details>
+            <summary>Verificar grade exportada</summary>
+            <p>
+              Escolha a mesma instância e os mesmos bloqueios no painel de configuração. Carregue a grade
+              JSON para recalcular os resultados.
+            </p>
+            <label for="checkfile">Arquivo da grade</label
+            ><input type="file" id="checkfile" accept=".json" (change)="verificar($event)" />
+            <p class="aviso" role="status">{{ conferencia }}</p>
+          </details>
+        } @else {
+          <h2>Grade semanal</h2>
+          <p role="status">{{ gerando ? "Calculando a grade…" : "Escolha a instância e clique em Gerar horário para calcular a grade." }}</p>
+        }
+      </section>
+    </div>
+  } @else {
+    <section class="painel historico">
+      <div class="linha">
+        <h2>Histórico de execuções</h2>
+        <button pButton type="button" severity="secondary" size="small" (click)="abrirHistorico()">
+          Atualizar
+        </button>
+      </div>
+      @if (erroHistorico) {
+        <p role="alert">{{ erroHistorico }}</p>
+      } @else if (carregandoHistorico) {
+        <p role="status">Carregando histórico…</p>
+      } @else if (!registros.length) {
+        <p>As grades geradas aparecerão aqui.</p>
+      } @else {
+        <div class="rolar">
+          <table>
+            <thead>
+              <tr>
+                <th>Execução</th>
+                <th>Instância</th>
+                <th>Método</th>
+                <th>Conflitos</th>
+                <th>Penalidade</th>
+                <th aria-label="Ação"></th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (item of registros; track item.id) {
+                <tr>
+                  <td>#{{ item.id }} · {{ item.data | date: "dd/MM/yyyy HH:mm" }}</td>
+                  <td>{{ item.nome }}</td>
+                  <td>{{ metodos[item.metodo] }}</td>
+                  <td>{{ item.conflitos }}</td>
+                  <td>{{ item.penalidade }}</td>
+                  <td>
+                    <button
+                      pButton
+                      type="button"
+                      severity="secondary"
+                      size="small"
+                      (click)="consultar(item.id)"
+                    >
+                      Consultar
+                    </button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </section>
+  }
+</main>
