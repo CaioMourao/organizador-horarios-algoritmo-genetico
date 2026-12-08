@@ -1,0 +1,22 @@
+Name: Caso-limite sintetico
+Courses: 2
+Rooms: 1
+Days: 1
+Periods_per_day: 1
+Curricula: 1
+Min_Max_Daily_Lectures: 0 2
+UnavailabilityConstraints: 1
+RoomConstraints: 0
+
+COURSES:
+A T 1 1 15 0
+B T 1 1 15 0
+ROOMS:
+R 20 0
+CURRICULA:
+Q 2 A B
+UNAVAILABILITY_CONSTRAINTS:
+A 0 0
+ROOM_CONSTRAINTS:
+END.
+
