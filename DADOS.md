@@ -2,7 +2,9 @@
 
 **Base.** Curriculum-Based Course Timetabling, família comp. A instância Fis0506-1 descreve disciplinas, recursos, currículos e períodos de indisponibilidade. Responsável pela distribuição: laboratório de otimização da Universidade de Udine (iolab-uniud). Acesso em 02/12/2026.
 
-**Referência indicada pelo fornecedor.** Ceschia, S., Da Ros, F., Di Gaspero, L., & Schaerf, A. (2026). *Revisiting Local Search for Curriculum-Based Course Timetabling Repository* [Dataset]. Versão usada: commit `9cb3eb63040241fd1954ba49abcaba64461702f6`. [Repositório](https://github.com/iolab-uniud/cb-ctt) · [Arquivo exato](https://github.com/iolab-uniud/cb-ctt/blob/9cb3eb63040241fd1954ba49abcaba64461702f6/instances/comp/comp01.ectt)
+**Referência do conjunto de dados.** Ceschia, S., Da Ros, F., Di Gaspero, L., & Schaerf, A. (2026). *Revisiting Local Search for Curriculum-Based Course Timetabling Repository* [Dataset]. Versão usada: commit `9cb3eb63040241fd1954ba49abcaba64461702f6`. [Repositório](https://github.com/iolab-uniud/cb-ctt) · [Arquivo exato](https://github.com/iolab-uniud/cb-ctt/blob/9cb3eb63040241fd1954ba49abcaba64461702f6/instances/comp/comp01.ectt)
+
+**Artigo indicado pelo fornecedor.** Ceschia, S., Da Ros, F., Di Gaspero, L., & Schaerf, A. (2026). *Revisiting Local Search for Curriculum-Based Course Timetabling*. Computers & Operations Research. [Referência](https://github.com/iolab-uniud/cb-ctt#citation).
 
 **Licença.** CC BY 4.0. Aviso original preservado em `dados/LICENCA-FONTE.txt`. O ECTT está inalterado. Os cinco arquivos JSON são adaptações por seleção de disciplinas e filtragem de relações. [Licença](https://creativecommons.org/licenses/by/4.0/)
 

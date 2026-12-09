@@ -1,0 +1,17 @@
+{
+  "python": "3.15.3 (tags/v3.15.3:3c3c05e, Dec  8 2026, 12:38:11) [MSC v.1952 64 bit (AMD64)]",
+  "sistema": "Windows-11-10.0.26300-SP0",
+  "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+  "populacao": 16,
+  "geracoes": 30,
+  "mutacao": 0.35,
+  "sementes": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "limite_avaliacoes": 466,
+  "limite_tempo": null
+}

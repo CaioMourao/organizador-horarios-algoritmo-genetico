@@ -39,7 +39,7 @@ class VerificarGradeTest(unittest.TestCase):
         for tipo, instancia, grade in (
             ("professor", mesmo_professor, self.grade),
             ("curriculo", mesmo_curriculo, self.grade),
-            ("sala", mesma = mesma_sala, self.grade),
+            ("sala", self.instancia, mesma_sala),
             ("indisponivel", periodo_bloqueado, self.grade),
         ):
             with self.subTest(tipo=tipo):

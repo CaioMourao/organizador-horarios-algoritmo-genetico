@@ -24,7 +24,7 @@ def tabela(nome, linhas):
 
 def main(salvar_grades=False):
     preparar()
-    RESULTum.mkdir(exist_ok=True)
+    RESULT.mkdir(exist_ok=True)
     if salvar_grades:
         (RESULT / "grades").mkdir(exist_ok=True)
     medidas, evolucao = [], []
@@ -36,7 +36,7 @@ def main(salvar_grades=False):
                 v = verificar(i, r["grade"])
                 assert r["aptidao"] == [v["conflitos"], v["penalidade"]]
                 chave = dict(recorte=n, metodo=metodo, semente=seed)
-                medidas.append(dict(**chave, aulas=len(r["grade"]), avaliacoes=r["avaliacaoes"],
+                medidas.append(dict(**chave, aulas=len(r["grade"]), avaliacoes=r["avaliacoes"],
                                     segundos=round(r["segundos"], 6), conflitos=v["conflitos"],
                                     penalidade=v["penalidade"], **v["preferencias"]))
                 evolucao.extend(dict(**chave, **ponto) for ponto in r["curva"])
@@ -50,7 +50,7 @@ def main(salvar_grades=False):
     i = importar((DADOS / "limite.ectt").read_text())
     r = resolver(i,"genetico", pop=4, geracoes=2)
     gravar("caso-limite.json", dict(grade=r["grade"], auditoria=verificar(i,r["grade"]), curva=r["curva"]))
-    print(f"{len(medidas)} grades verificadas; tabelas gravadas em {RESULt}.")
+    print(f"{len(medidas)} grades verificadas; tabelas gravadas em {RESULT}.")
 
 
 if __name__ == "__main__":

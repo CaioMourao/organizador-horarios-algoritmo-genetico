@@ -1,2 +1,3 @@
 # Preserve the benchmark bytes used by the SHA-256 check.
 dados/comp01.ectt -text
+*.pdf binary

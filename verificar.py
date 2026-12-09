@@ -10,7 +10,7 @@ def verificar(i, grade):
         raise ValueError("A grade deve ser uma lista de aulas.")
     esperadas = {(c, a) for c, v in i["cursos"].items() for a in range(1, v["aulas"]+1)}
     vistas, mensagens = set(), []
-    h = dict(estruttura=0, professor=0, sala=0, curriculo=0, indisponivel=0)
+    h = dict(estrutura=0, professor=0, sala=0, curriculo=0, indisponivel=0)
     s = dict(capacidade=0, dias=0, isoladas=0, estabilidade=0)
     bloqueios = set(map(tuple, i["bloqueios"]))
     por_recurso = {k: defaultdict(list) for k in ("professor", "curriculo", "sala")}
@@ -23,7 +23,7 @@ def verificar(i, grade):
                 and type(d) is int and 0 <= d < i["dias"] and type(p) is int and 0 <= p < i["periodos"]
                 and isinstance(r, str) and r in i["salas"]):
             h["estrutura"] += 1
-            mensagens.append(f"Linha {pos}: aula repetida, desconhecida ou alocação invalida.")
+            mensagens.append(f"Linha {pos}: aula repetida, desconhecida ou alocação inválida.")
             continue
         vistas.add((c,a))
         ref = f"{c} #{a}"
