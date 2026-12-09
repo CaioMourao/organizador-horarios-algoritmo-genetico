@@ -15,7 +15,7 @@ O organizador ajuda uma coordenação de curso a distribuir as aulas da semana e
 
    No Linux e no macOS, use `python3 app.py`.
 3. O navegador abre em **http://127.0.0.1:8765** com a grade vazia. Clique em **Gerar horário** para calcular e salvar uma execução no histórico. Para baixar essa grade como arquivo, clique em **Exportar JSON**. Mantenha o terminal aberto enquanto usa o sistema. Ctrl+C encerra o servidor.
-4. Se a porta estiver ocupada, use `python app.py --porta 8766`. Para iniciar sem abrir o navegador automaticamente, acrescente `--sem-navegador`. A execução funciona sem internet.
+4. Se a porta estiver ocupada, acrescente `--porta 8766` ao comando. Para iniciar sem abrir o navegador automaticamente, acrescente `--sem-navegador`. A execução funciona sem internet.
 
 ## Demonstração reproduzível
 
@@ -54,7 +54,7 @@ O primeiro comando verifica o SHA-256 do ECTT e prepara os cinco recortes de ent
 
 ## Alterar a interface
 
-A versão compilada do frontend acompanha o projeto e funciona offline com `python app.py`. Para editar a interface, use Node.js 24 e pnpm 11. Na pasta `web`, execute `pnpm install --frozen-lockfile` e depois `pnpm run build`. O segundo comando atualiza `web/dist`. Recarregue o navegador para ver a mudança. O compilador também gera os avisos de licença das bibliotecas em `web/dist/3rdpartylicenses.txt`.
+A versão compilada do frontend acompanha o projeto e funciona offline com o comando da seção [Abrir o sistema](#abrir-o-sistema). Para editar a interface, use Node.js 24 e pnpm 11. Na pasta `web`, execute `pnpm install --frozen-lockfile` e depois `pnpm run build`. O segundo comando atualiza `web/dist`. Recarregue o navegador para ver a mudança. O compilador também gera os avisos de licença das bibliotecas em `web/dist/3rdpartylicenses.txt`.
 
 ## Equipe de entrega
 
