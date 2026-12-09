@@ -7,11 +7,15 @@ O organizador ajuda uma coordenação de curso a distribuir as aulas da semana e
 ## Abrir o sistema
 
 1. Abra a pasta do projeto. Se recebeu um ZIP, extraia todos os arquivos. Use Python 3.10 ou superior com SQLite habilitado e um navegador. A revisão foi testada em Windows 11 com CPython 3.15.3. O servidor, os experimentos e o verificador usam a biblioteca padrão de Python.
-2. Abra um terminal na pasta que contém `app.py` e execute `python app.py`. No Windows, também pode usar `py -3 app.py`. Em Linux/macOS, use `python3 app.py` conforme sua instalação.
+2. Abra um terminal na pasta que contém `app.py`. No Windows, execute:
+
+   ```powershell
+   py -3 app.py
+   ```
+
+   No Linux e no macOS, use `python3 app.py`.
 3. O navegador abre em **http://127.0.0.1:8765** com a grade vazia. Clique em **Gerar horário** para calcular e salvar uma execução no histórico. Para baixar essa grade como arquivo, clique em **Exportar JSON**. Mantenha o terminal aberto enquanto usa o sistema. Ctrl+C encerra o servidor.
 4. Se a porta estiver ocupada, use `python app.py --porta 8766`. Para iniciar sem abrir o navegador automaticamente, acrescente `--sem-navegador`. A execução funciona sem internet.
-
-Para rodar somente o exemplo no terminal, use `py -3 exec.py` no Windows ou `python3 exec.py` no Linux ou macOS.
 
 ## Demonstração reproduzível
 
