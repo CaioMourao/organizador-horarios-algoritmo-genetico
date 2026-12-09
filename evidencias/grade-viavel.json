@@ -1,0 +1,887 @@
+{
+  "metodo": "genetico",
+  "parametros": {
+    "pop": 16,
+    "geracoes": 30,
+    "mutacao": 0.35,
+    "semente": 0
+  },
+  "segundos": 0.01339479999978721,
+  "avaliacoes": 466,
+  "aptidao": [
+    0,
+    13
+  ],
+  "curva": [
+    {
+      "geracao": 0,
+      "avaliacoes": 16,
+      "conflitos": 0,
+      "penalidade": 15
+    },
+    {
+      "geracao": 1,
+      "avaliacoes": 31,
+      "conflitos": 0,
+      "penalidade": 14
+    },
+    {
+      "geracao": 2,
+      "avaliacoes": 46,
+      "conflitos": 0,
+      "penalidade": 14
+    },
+    {
+      "geracao": 3,
+      "avaliacoes": 61,
+      "conflitos": 0,
+      "penalidade": 14
+    },
+    {
+      "geracao": 4,
+      "avaliacoes": 76,
+      "conflitos": 0,
+      "penalidade": 14
+    },
+    {
+      "geracao": 5,
+      "avaliacoes": 91,
+      "conflitos": 0,
+      "penalidade": 14
+    },
+    {
+      "geracao": 6,
+      "avaliacoes": 106,
+      "conflitos": 0,
+      "penalidade": 14
+    },
+    {
+      "geracao": 7,
+      "avaliacoes": 121,
+      "conflitos": 0,
+      "penalidade": 14
+    },
+    {
+      "geracao": 8,
+      "avaliacoes": 136,
+      "conflitos": 0,
+      "penalidade": 14
+    },
+    {
+      "geracao": 9,
+      "avaliacoes": 151,
+      "conflitos": 0,
+      "penalidade": 14
+    },
+    {
+      "geracao": 10,
+      "avaliacoes": 166,
+      "conflitos": 0,
+      "penalidade": 14
+    },
+    {
+      "geracao": 11,
+      "avaliacoes": 181,
+      "conflitos": 0,
+      "penalidade": 14
+    },
+    {
+      "geracao": 12,
+      "avaliacoes": 196,
+      "conflitos": 0,
+      "penalidade": 14
+    },
+    {
+      "geracao": 13,
+      "avaliacoes": 211,
+      "conflitos": 0,
+      "penalidade": 14
+    },
+    {
+      "geracao": 14,
+      "avaliacoes": 226,
+      "conflitos": 0,
+      "penalidade": 14
+    },
+    {
+      "geracao": 15,
+      "avaliacoes": 241,
+      "conflitos": 0,
+      "penalidade": 14
+    },
+    {
+      "geracao": 16,
+      "avaliacoes": 256,
+      "conflitos": 0,
+      "penalidade": 14
+    },
+    {
+      "geracao": 17,
+      "avaliacoes": 271,
+      "conflitos": 0,
+      "penalidade": 14
+    },
+    {
+      "geracao": 18,
+      "avaliacoes": 286,
+      "conflitos": 0,
+      "penalidade": 14
+    },
+    {
+      "geracao": 19,
+      "avaliacoes": 301,
+      "conflitos": 0,
+      "penalidade": 14
+    },
+    {
+      "geracao": 20,
+      "avaliacoes": 316,
+      "conflitos": 0,
+      "penalidade": 14
+    },
+    {
+      "geracao": 21,
+      "avaliacoes": 331,
+      "conflitos": 0,
+      "penalidade": 13
+    },
+    {
+      "geracao": 22,
+      "avaliacoes": 346,
+      "conflitos": 0,
+      "penalidade": 13
+    },
+    {
+      "geracao": 23,
+      "avaliacoes": 361,
+      "conflitos": 0,
+      "penalidade": 13
+    },
+    {
+      "geracao": 24,
+      "avaliacoes": 376,
+      "conflitos": 0,
+      "penalidade": 13
+    },
+    {
+      "geracao": 25,
+      "avaliacoes": 391,
+      "conflitos": 0,
+      "penalidade": 13
+    },
+    {
+      "geracao": 26,
+      "avaliacoes": 406,
+      "conflitos": 0,
+      "penalidade": 13
+    },
+    {
+      "geracao": 27,
+      "avaliacoes": 421,
+      "conflitos": 0,
+      "penalidade": 13
+    },
+    {
+      "geracao": 28,
+      "avaliacoes": 436,
+      "conflitos": 0,
+      "penalidade": 13
+    },
+    {
+      "geracao": 29,
+      "avaliacoes": 451,
+      "conflitos": 0,
+      "penalidade": 13
+    },
+    {
+      "geracao": 30,
+      "avaliacoes": 466,
+      "conflitos": 0,
+      "penalidade": 13
+    }
+  ],
+  "grade": [
+    {
+      "curso": "c0001",
+      "aula": 1,
+      "dia": 0,
+      "periodo": 4,
+      "sala": "rB"
+    },
+    {
+      "curso": "c0001",
+      "aula": 2,
+      "dia": 1,
+      "periodo": 2,
+      "sala": "rB"
+    },
+    {
+      "curso": "c0001",
+      "aula": 3,
+      "dia": 2,
+      "periodo": 2,
+      "sala": "rB"
+    },
+    {
+      "curso": "c0001",
+      "aula": 4,
+      "dia": 0,
+      "periodo": 5,
+      "sala": "rB"
+    },
+    {
+      "curso": "c0001",
+      "aula": 5,
+      "dia": 1,
+      "periodo": 3,
+      "sala": "rB"
+    },
+    {
+      "curso": "c0001",
+      "aula": 6,
+      "dia": 3,
+      "periodo": 2,
+      "sala": "rB"
+    },
+    {
+      "curso": "c0002",
+      "aula": 1,
+      "dia": 0,
+      "periodo": 3,
+      "sala": "rC"
+    },
+    {
+      "curso": "c0002",
+      "aula": 2,
+      "dia": 4,
+      "periodo": 1,
+      "sala": "rC"
+    },
+    {
+      "curso": "c0002",
+      "aula": 3,
+      "dia": 2,
+      "periodo": 1,
+      "sala": "rC"
+    },
+    {
+      "curso": "c0002",
+      "aula": 4,
+      "dia": 3,
+      "periodo": 3,
+      "sala": "rC"
+    },
+    {
+      "curso": "c0002",
+      "aula": 5,
+      "dia": 0,
+      "periodo": 2,
+      "sala": "rC"
+    },
+    {
+      "curso": "c0002",
+      "aula": 6,
+      "dia": 0,
+      "periodo": 1,
+      "sala": "rC"
+    },
+    {
+      "curso": "c0004",
+      "aula": 1,
+      "dia": 1,
+      "periodo": 4,
+      "sala": "rB"
+    },
+    {
+      "curso": "c0004",
+      "aula": 2,
+      "dia": 2,
+      "periodo": 4,
+      "sala": "rB"
+    },
+    {
+      "curso": "c0004",
+      "aula": 3,
+      "dia": 1,
+      "periodo": 5,
+      "sala": "rB"
+    },
+    {
+      "curso": "c0004",
+      "aula": 4,
+      "dia": 2,
+      "periodo": 5,
+      "sala": "rB"
+    },
+    {
+      "curso": "c0004",
+      "aula": 5,
+      "dia": 3,
+      "periodo": 0,
+      "sala": "rB"
+    },
+    {
+      "curso": "c0004",
+      "aula": 6,
+      "dia": 3,
+      "periodo": 1,
+      "sala": "rB"
+    },
+    {
+      "curso": "c0004",
+      "aula": 7,
+      "dia": 2,
+      "periodo": 3,
+      "sala": "rB"
+    },
+    {
+      "curso": "c0005",
+      "aula": 1,
+      "dia": 0,
+      "periodo": 0,
+      "sala": "rC"
+    },
+    {
+      "curso": "c0005",
+      "aula": 2,
+      "dia": 1,
+      "periodo": 0,
+      "sala": "rC"
+    },
+    {
+      "curso": "c0005",
+      "aula": 3,
+      "dia": 2,
+      "periodo": 0,
+      "sala": "rC"
+    },
+    {
+      "curso": "c0014",
+      "aula": 1,
+      "dia": 4,
+      "periodo": 2,
+      "sala": "rC"
+    },
+    {
+      "curso": "c0015",
+      "aula": 1,
+      "dia": 0,
+      "periodo": 5,
+      "sala": "rC"
+    },
+    {
+      "curso": "c0015",
+      "aula": 2,
+      "dia": 1,
+      "periodo": 2,
+      "sala": "rC"
+    },
+    {
+      "curso": "c0015",
+      "aula": 3,
+      "dia": 2,
+      "periodo": 2,
+      "sala": "rC"
+    },
+    {
+      "curso": "c0015",
+      "aula": 4,
+      "dia": 1,
+      "periodo": 3,
+      "sala": "rC"
+    },
+    {
+      "curso": "c0015",
+      "aula": 5,
+      "dia": 3,
+      "periodo": 2,
+      "sala": "rC"
+    },
+    {
+      "curso": "c0015",
+      "aula": 6,
+      "dia": 1,
+      "periodo": 5,
+      "sala": "rC"
+    },
+    {
+      "curso": "c0015",
+      "aula": 7,
+      "dia": 2,
+      "periodo": 5,
+      "sala": "rC"
+    },
+    {
+      "curso": "c0015",
+      "aula": 8,
+      "dia": 3,
+      "periodo": 0,
+      "sala": "rC"
+    },
+    {
+      "curso": "c0016",
+      "aula": 1,
+      "dia": 3,
+      "periodo": 1,
+      "sala": "rC"
+    },
+    {
+      "curso": "c0016",
+      "aula": 2,
+      "dia": 0,
+      "periodo": 4,
+      "sala": "rC"
+    },
+    {
+      "curso": "c0016",
+      "aula": 3,
+      "dia": 4,
+      "periodo": 3,
+      "sala": "rC"
+    },
+    {
+      "curso": "c0016",
+      "aula": 4,
+      "dia": 2,
+      "periodo": 3,
+      "sala": "rC"
+    },
+    {
+      "curso": "c0016",
+      "aula": 5,
+      "dia": 4,
+      "periodo": 4,
+      "sala": "rC"
+    },
+    {
+      "curso": "c0016",
+      "aula": 6,
+      "dia": 4,
+      "periodo": 5,
+      "sala": "rC"
+    },
+    {
+      "curso": "c0016",
+      "aula": 7,
+      "dia": 3,
+      "periodo": 3,
+      "sala": "rB"
+    },
+    {
+      "curso": "c0017",
+      "aula": 1,
+      "dia": 3,
+      "periodo": 4,
+      "sala": "rB"
+    },
+    {
+      "curso": "c0017",
+      "aula": 2,
+      "dia": 1,
+      "periodo": 1,
+      "sala": "rB"
+    },
+    {
+      "curso": "c0024",
+      "aula": 1,
+      "dia": 1,
+      "periodo": 4,
+      "sala": "rC"
+    },
+    {
+      "curso": "c0024",
+      "aula": 2,
+      "dia": 2,
+      "periodo": 4,
+      "sala": "rC"
+    },
+    {
+      "curso": "c0024",
+      "aula": 3,
+      "dia": 4,
+      "periodo": 0,
+      "sala": "rC"
+    },
+    {
+      "curso": "c0024",
+      "aula": 4,
+      "dia": 1,
+      "periodo": 1,
+      "sala": "rC"
+    },
+    {
+      "curso": "c0025",
+      "aula": 1,
+      "dia": 0,
+      "periodo": 0,
+      "sala": "rB"
+    },
+    {
+      "curso": "c0025",
+      "aula": 2,
+      "dia": 1,
+      "periodo": 0,
+      "sala": "rB"
+    },
+    {
+      "curso": "c0025",
+      "aula": 3,
+      "dia": 2,
+      "periodo": 0,
+      "sala": "rB"
+    },
+    {
+      "curso": "c0025",
+      "aula": 4,
+      "dia": 0,
+      "periodo": 1,
+      "sala": "rB"
+    },
+    {
+      "curso": "c0025",
+      "aula": 5,
+      "dia": 4,
+      "periodo": 1,
+      "sala": "rB"
+    },
+    {
+      "curso": "c0025",
+      "aula": 6,
+      "dia": 2,
+      "periodo": 1,
+      "sala": "rB"
+    },
+    {
+      "curso": "c0025",
+      "aula": 7,
+      "dia": 0,
+      "periodo": 2,
+      "sala": "rB"
+    },
+    {
+      "curso": "c0025",
+      "aula": 8,
+      "dia": 0,
+      "periodo": 3,
+      "sala": "rB"
+    }
+  ],
+  "instancia": {
+    "nome": "comp01-10",
+    "dias": 5,
+    "periodos": 6,
+    "cursos": {
+      "c0001": {
+        "prof": "t000",
+        "aulas": 6,
+        "minimo": 4,
+        "alunos": 130,
+        "duplas": 1
+      },
+      "c0002": {
+        "prof": "t001",
+        "aulas": 6,
+        "minimo": 4,
+        "alunos": 75,
+        "duplas": 1
+      },
+      "c0004": {
+        "prof": "t002",
+        "aulas": 7,
+        "minimo": 3,
+        "alunos": 117,
+        "duplas": 1
+      },
+      "c0005": {
+        "prof": "t003",
+        "aulas": 3,
+        "minimo": 3,
+        "alunos": 75,
+        "duplas": 0
+      },
+      "c0014": {
+        "prof": "t004",
+        "aulas": 1,
+        "minimo": 1,
+        "alunos": 65,
+        "duplas": 0
+      },
+      "c0015": {
+        "prof": "t005",
+        "aulas": 8,
+        "minimo": 3,
+        "alunos": 65,
+        "duplas": 1
+      },
+      "c0016": {
+        "prof": "t006",
+        "aulas": 7,
+        "minimo": 3,
+        "alunos": 65,
+        "duplas": 1
+      },
+      "c0017": {
+        "prof": "t007",
+        "aulas": 2,
+        "minimo": 2,
+        "alunos": 65,
+        "duplas": 0
+      },
+      "c0024": {
+        "prof": "t008",
+        "aulas": 4,
+        "minimo": 3,
+        "alunos": 55,
+        "duplas": 0
+      },
+      "c0025": {
+        "prof": "t009",
+        "aulas": 8,
+        "minimo": 3,
+        "alunos": 55,
+        "duplas": 1
+      }
+    },
+    "salas": {
+      "rB": {
+        "capacidade": 200,
+        "sede": 0
+      },
+      "rC": {
+        "capacidade": 100,
+        "sede": 2
+      },
+      "rE": {
+        "capacidade": 9,
+        "sede": 0
+      },
+      "rF": {
+        "capacidade": 30,
+        "sede": 1
+      },
+      "rG": {
+        "capacidade": 20,
+        "sede": 1
+      },
+      "rS": {
+        "capacidade": 30,
+        "sede": 1
+      }
+    },
+    "curriculos": {
+      "q000": [
+        "c0001",
+        "c0002",
+        "c0004",
+        "c0005"
+      ],
+      "q001": [
+        "c0014",
+        "c0015",
+        "c0016",
+        "c0017"
+      ],
+      "q002": [
+        "c0024",
+        "c0025",
+        "c0001"
+      ],
+      "q012": [
+        "c0004"
+      ]
+    },
+    "bloqueios": [
+      [
+        "c0001",
+        4,
+        0
+      ],
+      [
+        "c0001",
+        4,
+        1
+      ],
+      [
+        "c0001",
+        4,
+        2
+      ],
+      [
+        "c0001",
+        4,
+        3
+      ],
+      [
+        "c0001",
+        4,
+        4
+      ],
+      [
+        "c0001",
+        4,
+        5
+      ],
+      [
+        "c0004",
+        0,
+        0
+      ],
+      [
+        "c0004",
+        0,
+        1
+      ],
+      [
+        "c0004",
+        0,
+        2
+      ],
+      [
+        "c0004",
+        0,
+        3
+      ],
+      [
+        "c0004",
+        0,
+        4
+      ],
+      [
+        "c0004",
+        0,
+        5
+      ],
+      [
+        "c0024",
+        3,
+        0
+      ],
+      [
+        "c0024",
+        3,
+        1
+      ],
+      [
+        "c0024",
+        3,
+        2
+      ],
+      [
+        "c0024",
+        3,
+        3
+      ],
+      [
+        "c0024",
+        3,
+        4
+      ],
+      [
+        "c0024",
+        3,
+        5
+      ],
+      [
+        "c0025",
+        2,
+        2
+      ],
+      [
+        "c0025",
+        2,
+        3
+      ],
+      [
+        "c0025",
+        2,
+        4
+      ],
+      [
+        "c0025",
+        2,
+        5
+      ],
+      [
+        "c0025",
+        3,
+        0
+      ],
+      [
+        "c0025",
+        3,
+        1
+      ],
+      [
+        "c0025",
+        3,
+        2
+      ],
+      [
+        "c0025",
+        3,
+        3
+      ],
+      [
+        "c0025",
+        3,
+        4
+      ],
+      [
+        "c0025",
+        3,
+        5
+      ]
+    ],
+    "restricoes_sala": [
+      [
+        "c0002",
+        "rC"
+      ],
+      [
+        "c0004",
+        "rF"
+      ],
+      [
+        "c0014",
+        "rG"
+      ],
+      [
+        "c0015",
+        "rS"
+      ],
+      [
+        "c0017",
+        "rB"
+      ],
+      [
+        "c0024",
+        "rS"
+      ],
+      [
+        "c0025",
+        "rG"
+      ]
+    ],
+    "faixa_diaria": "2 5"
+  },
+  "auditoria": {
+    "obrigatorias": {
+      "estrutura": 0,
+      "professor": 0,
+      "sala": 0,
+      "curriculo": 0,
+      "indisponivel": 0
+    },
+    "preferencias": {
+      "capacidade": 0,
+      "dias": 0,
+      "isoladas": 6,
+      "estabilidade": 1
+    },
+    "conflitos": 0,
+    "penalidade": 13,
+    "detalhes": [],
+    "viavel": true
+  },
+  "id": 1
+}

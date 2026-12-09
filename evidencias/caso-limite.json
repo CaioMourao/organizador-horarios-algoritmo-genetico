@@ -1,0 +1,118 @@
+{
+  "metodo": "genetico",
+  "parametros": {
+    "pop": 4,
+    "geracoes": 2,
+    "mutacao": 0.35,
+    "semente": 0
+  },
+  "segundos": 0.00008209999987229821,
+  "avaliacoes": 10,
+  "aptidao": [
+    4,
+    4
+  ],
+  "curva": [
+    {
+      "geracao": 0,
+      "avaliacoes": 4,
+      "conflitos": 4,
+      "penalidade": 4
+    },
+    {
+      "geracao": 1,
+      "avaliacoes": 7,
+      "conflitos": 4,
+      "penalidade": 4
+    },
+    {
+      "geracao": 2,
+      "avaliacoes": 10,
+      "conflitos": 4,
+      "penalidade": 4
+    }
+  ],
+  "grade": [
+    {
+      "curso": "A",
+      "aula": 1,
+      "dia": 0,
+      "periodo": 0,
+      "sala": "R"
+    },
+    {
+      "curso": "B",
+      "aula": 1,
+      "dia": 0,
+      "periodo": 0,
+      "sala": "R"
+    }
+  ],
+  "instancia": {
+    "nome": "Caso-limite sintetico",
+    "dias": 1,
+    "periodos": 1,
+    "cursos": {
+      "A": {
+        "prof": "T",
+        "aulas": 1,
+        "minimo": 1,
+        "alunos": 15,
+        "duplas": 0
+      },
+      "B": {
+        "prof": "T",
+        "aulas": 1,
+        "minimo": 1,
+        "alunos": 15,
+        "duplas": 0
+      }
+    },
+    "salas": {
+      "R": {
+        "capacidade": 20,
+        "sede": 0
+      }
+    },
+    "curriculos": {
+      "Q": [
+        "A",
+        "B"
+      ]
+    },
+    "bloqueios": [
+      [
+        "A",
+        0,
+        0
+      ]
+    ],
+    "restricoes_sala": [],
+    "faixa_diaria": "0 2"
+  },
+  "auditoria": {
+    "obrigatorias": {
+      "estrutura": 0,
+      "professor": 1,
+      "sala": 1,
+      "curriculo": 1,
+      "indisponivel": 1
+    },
+    "preferencias": {
+      "capacidade": 0,
+      "dias": 0,
+      "isoladas": 2,
+      "estabilidade": 0
+    },
+    "conflitos": 4,
+    "penalidade": 4,
+    "detalhes": [
+      "A #1: dia 1, período 1 indisponível.",
+      "professor T · dia 1, período 1: A #1, B #1.",
+      "curriculo Q · dia 1, período 1: A #1, B #1.",
+      "sala R · dia 1, período 1: A #1, B #1."
+    ],
+    "viavel": false
+  },
+  "id": 2
+}

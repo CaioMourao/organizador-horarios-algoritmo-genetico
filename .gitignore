@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+historico.sqlite3*
+.venv/
+web/node_modules/
+web/.angular/
+/resultados/

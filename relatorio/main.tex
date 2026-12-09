@@ -1,0 +1,177 @@
+\documentclass[12pt,a4paper]{report}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{lmodern,microtype,geometry,graphicx,booktabs,tabularx,array}
+\usepackage{amsmath,amssymb,caption,xcolor,fancyhdr,setspace,indentfirst}
+\usepackage{hyperref}
+\geometry{top=3cm,bottom=2cm,left=3cm,right=2cm}
+\onehalfspacing
+\setlength{\parindent}{1.25cm}
+\setlength{\parskip}{0pt}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[R]{\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyhead[R]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue,citecolor=black,
+  pdftitle={Organizador de horários com algoritmo genético},
+  pdfauthor={Francisco Guilherme de Sena Mourao, Caio Tibérius de Sena Mourão e Vitoria Maria Ribeiro de Carvalho}}
+\captionsetup{font=small,labelfont=bf}
+\setcounter{tocdepth}{1}
+\newcommand{\codigo}[1]{\texttt{#1}}
+\makeatletter
+\renewcommand{\@makechapterhead}[1]{\vspace*{0.35cm}{\noindent\large\bfseries\chaptername\ \thechapter\par}\vspace{3pt}{\noindent\huge\bfseries #1\par}\vspace{13pt}}
+\makeatother
+\begin{document}
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\begin{center}
+\vspace*{1.2cm}
+\includegraphics[width=.40\textwidth]{assets/logo_ufc.png}\par
+\vspace{.9cm}
+{\large Universidade Federal do Ceará, Campus Crateús\\
+Curso de Sistemas de Informação\\
+Inteligência Artificial\\
+Docente Wellington Franco\par}
+\vspace{2.1cm}
+{\LARGE\bfseries Organizador de horários\\[.15cm] com algoritmo genético\par}
+\vspace{.3cm}
+{\large Trabalho final de Inteligência Artificial --- Tema 3\par}
+\vspace{1.8cm}
+{\large\bfseries Autores\par}
+\vspace{.25cm}
+\begin{tabular}{@{}lr@{}}
+Francisco Guilherme de Sena Mourao & 555476\\
+Caio Tibérius de Sena Mourão & 552508\\
+Vitoria Maria Ribeiro de Carvalho & 537529
+\end{tabular}
+\vfill
+{\large Crateús, CE\\8 de dezembro de 2026\par}
+\end{center}
+\end{titlepage}
+\hypersetup{pageanchor=true}
+\begingroup
+\makeatletter\let\ps@plain\ps@empty\makeatother
+\pagestyle{empty}\tableofcontents\clearpage
+\endgroup
+\clearpage
+
+\chapter{Introdução}
+Organizar uma semana letiva exige compatibilizar as aulas de cada disciplina com a disponibilidade dos professores, dos estudantes e das salas. Uma escolha que evita conflito na primeira aula pode deixar uma disciplina com poucos dias de atividade ou uma turma com aulas isoladas. O sistema estudado recebe essas restrições, constrói uma grade e explica o que ela atende. O usuário previsto é a coordenação acadêmica.
+
+\section{Objetivo e base de dados}
+O objetivo foi verificar se a evolução de uma população de grades melhora uma alocação gulosa inicial e se esse ganho permanece quando um método mais simples recebe o mesmo orçamento de busca. Utilizou-se a instância externa \codigo{comp01.ectt}, da Universidade de Udine [1, 2]. Ela descreve 30 disciplinas e 160 aulas, com 24 professores, 14 currículos e 53 indisponibilidades. Cada aula ocupa um período. Há seis salas, cinco dias e seis períodos por dia.
+
+Os identificadores foram ordenados e as primeiras 10, 12, 15, 18 e 20 disciplinas deram origem aos cinco recortes da Tabela~\ref{tab:dados}. Todas as aulas e indisponibilidades das disciplinas selecionadas foram preservadas. Cada currículo foi intersectado com a seleção e os conjuntos vazios foram descartados.
+\begin{table}[ht]
+\centering\small\caption{Composição dos recortes de \codigo{comp01}.}\label{tab:dados}
+\begin{tabular}{rrrrr}\toprule
+Disciplinas & Aulas & Professores & Currículos & Indisponibilidades\\\midrule
+10&52&10&4&28\\12&62&12&6&28\\15&74&15&7&38\\18&91&18&10&38\\20&102&20&12&38\\\bottomrule
+\end{tabular}
+\end{table}
+
+O importador confere as quantidades declaradas, os identificadores e as referências entre seções. Rejeita períodos fora dos limites e arquivos incompletos. O preparo verifica o SHA-256 do original antes de gerar os recortes. Os metadados do formato estendido, como sede e indicação de aulas duplas, foram preservados. A avaliação usa as quatro restrições e as quatro preferências definidas no enunciado. A fonte, a licença CC BY 4.0 e o dicionário constam em \codigo{DADOS.md}.
+
+\chapter{Fundamentação teórica}
+\section{Representação e aptidão}
+Cada indivíduo é uma grade completa. A posição de cada gene identifica uma aula. Seu valor, $(dP+p)R+r$, codifica dia $d$, período $p$ e sala $r$, com $P$ períodos por dia e $R$ salas. Os índices começam em zero.
+
+A busca minimiza o par $(H,S)$ em ordem lexicográfica. $H$ soma as aulas em período indisponível e os pares simultâneos por professor, currículo e sala. Se três aulas ocupam a mesma sala no mesmo instante, há três pares em conflito naquele recurso. Para uma grade completa, $H=0$ indica viabilidade. Entre grades com igual $H$, vence a de menor penalidade
+\[
+S=C+5D+2I+R_e .
+\]
+$C$ soma, por aula, os alunos acima da capacidade da sala. $D$ soma os dias que faltam para cada disciplina atingir o mínimo. $I$ conta, por currículo e dia, as aulas sem vizinha no período anterior ou seguinte. $R_e$ soma as salas distintas além da primeira usada por disciplina.
+
+\section{Construção gulosa e operadores genéticos}
+O guloso prioriza disciplinas com mais indisponibilidades e usa quantidade de currículos e número de alunos nos desempates. Para cada aula, testa as combinações de período e sala e escolhe a que menos aumenta $(H,S)$. Persistindo empate, escolhe o menor gene.
+
+O algoritmo genético (AG) inicia com a grade gulosa e cópias perturbadas. Para cada pai, sorteia três indivíduos com reposição e seleciona o melhor. Um cruzamento de um ponto combina o prefixo de um pai com o sufixo do outro. Com probabilidade $0{,}35$, o filho sofre uma mutação. Quando ela ocorre, o operador troca dois períodos da semana com probabilidade $0{,}30$, altera o período de uma aula com $0{,}50$ ou muda sua sala com $0{,}20$. Cada filho recebe uma avaliação completa. O elitismo mantém a melhor grade na geração seguinte.
+
+O \emph{guloso com refinamento} também parte da grade gulosa. A cada avaliação testa uma mutação e aceita melhorias ou empates em $(H,S)$.
+
+\chapter{Método experimental}
+\begingroup\setstretch{1.12}
+\section{Arquitetura e execução}
+A interface usa Angular e PrimeNG. Em Python, \codigo{dados.py} prepara a instância e \codigo{motor.py} calcula a grade. O verificador independente agrupa aulas por recurso, verifica a cobertura e recalcula $(H,S)$. Após a conferência, entradas, parâmetros e resultados são gravados em SQLite.
+
+O lote de 8 de dezembro de 2026 rodou com CPython 3.15.3 (64 bits), Windows 11 e Intel Core i5-13450HX. A reprodução e a conferência usam os comandos
+\begin{verbatim}
+py -3 experimentos.py --salvar-grades
+py -3 verificar.py dados/comp01-10.json evidencias/grade-viavel.json
+\end{verbatim}
+\codigo{py -3 app.py} inicia a interface em \codigo{localhost:8765}. Dela saíram as grades da Figura~\ref{fig:casos}. O histórico e a rejeição do ECTT incompleto também foram verificados.
+\begin{figure}[ht]\singlespacing
+\centering
+\begin{minipage}[t]{.485\textwidth}\centering
+\includegraphics[width=\linewidth,height=3.5cm,keepaspectratio]{assets/grade-viavel.png}\par
+{\small (a) Grade viável, detalhe do dia 1.}
+\end{minipage}\hfill
+\begin{minipage}[t]{.485\textwidth}\centering
+\includegraphics[width=\linewidth,height=3.5cm,keepaspectratio]{assets/caso-limite.png}\par
+{\small (b) Duas aulas no mesmo período.}
+\end{minipage}
+\caption{Capturas das duas execuções conferidas pelo verificador independente.}
+\label{fig:casos}\end{figure}
+\section{Protocolo de comparação}
+Em cada recorte, executou-se o guloso uma vez e cada método estocástico com as sementes 0 a 4, totalizando 55 grades. No AG, 16 indivíduos e 30 gerações com uma elite correspondem a $16+30(16-1)=466$ avaliações completas. O refinamento recebeu o mesmo orçamento. O guloso fez uma avaliação completa ao terminar a construção.
+
+O limite foi de avaliações, sem prazo de relógio. O tempo abrange a construção e a busca, inclusive as sondagens parciais. Registramos conflitos, preferências e aptidão por etapa. O DP é amostral, calculado entre as cinco sementes.
+
+\endgroup\chapter{Resultados e discussão}
+\begingroup\setstretch{1.12}
+\setlength{\textfloatsep}{8pt}
+\setlength{\intextsep}{8pt}
+\setlength{\abovecaptionskip}{4pt}
+\captionsetup{font=small}
+
+\section{Qualidade, tempo e evolução}
+Todas as 55 grades foram viáveis. Nas 25 execuções do AG, $S$ ficou abaixo da penalidade do guloso. Sob igual orçamento, o refinamento obteve menor penalidade média nos cinco recortes (Tabela~\ref{tab:resultados}).
+\begin{table}[ht]
+\centering\small\caption{Penalidade e tempo de busca. AG e refinamento apresentam média $\pm$ DP de cinco sementes. O guloso é determinístico.}\label{tab:resultados}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{r r cc r cc}\toprule
+&\multicolumn{3}{c}{Penalidade (pontos)}&\multicolumn{3}{c}{Tempo (ms)}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Disc. & Guloso & AG & Refinado & Guloso & AG & Refinado\\\midrule
+10&15&$11{,}4\pm2{,}3$&$5{,}8\pm2{,}3$&2,0&$12{,}3\pm0{,}1$&$11{,}9\pm0{,}4$\\
+12&27&$22{,}0\pm2{,}6$&$20{,}2\pm1{,}1$&2,0&$14{,}9\pm0{,}5$&$14{,}2\pm0{,}2$\\
+15&45&$33{,}8\pm4{,}1$&$26{,}8\pm4{,}0$&2,4&$17{,}9\pm0{,}1$&$16{,}9\pm0{,}3$\\
+18&54&$38{,}4\pm5{,}2$&$38{,}2\pm6{,}3$&3,0&$21{,}8\pm0{,}7$&$21{,}3\pm0{,}6$\\
+20&61&$54{,}4\pm4{,}2$&$43{,}8\pm4{,}4$&3,3&$26{,}4\pm1{,}4$&$24{,}1\pm0{,}3$\\\bottomrule
+\end{tabular}
+\end{table}
+
+
+No recorte de 18 disciplinas, AG e refinamento diferiram em 0,2 ponto na média. No de 20, a diferença foi de 10,6 pontos. No maior recorte, o AG com semente 2 reduziu a penalidade de 61 para 48. O déficit caiu de dez para sete dias e houve uma aula isolada a mais. A Figura~\ref{fig:curva} acompanha a melhor grade por geração.
+
+\begin{figure}[ht]
+\centering\includegraphics[width=.76\textwidth]{assets/evolucao.pdf}
+\caption{Penalidade da elite do AG em 20 disciplinas. A faixa abrange as cinco sementes.}\label{fig:curva}
+\end{figure}
+
+\section{Conferência das saídas no navegador}
+No recorte de 10 disciplinas (semente 0), o verificador confirmou 52 aulas e zero conflitos. Seis aulas isoladas e uma sala adicional somaram 13 pontos. No caso sintético, duas aulas disputam professor, currículo e sala. Uma delas também está bloqueada no único período. Com quatro indivíduos e duas gerações, o AG retornou as quatro violações esperadas. Um ECTT incompleto foi recusado na importação. Os JSON exportados, as capturas e as tabelas do lote estão em \codigo{evidencias/}.
+\par
+\endgroup
+
+\chapter{Conclusão}
+O AG melhorou a grade gulosa nos cinco recortes. Sob igual orçamento, o refinamento de uma única grade obteve menor penalidade média. A origem comum da população pode ter limitado a diversidade produzida pelos cruzamentos. Seria preciso medir essa diversidade para testar a hipótese.
+
+Os recortes são aninhados, vêm de uma única instância e preservam as mesmas seis salas. Os resultados não certificam ótimo global nem permitem generalizar para outras universidades. No caso sintético, a disputa por uma sala no único período explica a inviabilidade. Em geral, esgotar o orçamento sem encontrar uma grade viável não prova sua inexistência.
+
+\section{Contribuições individuais}
+\input{contribuicoes}
+
+\section{Apoio à implementação do algoritmo}
+O OpenAI Codex auxiliou na implementação do algoritmo genético, especialmente no cruzamento e na seleção. Também apoiou a revisão do relatório, a reexecução dos testes e a captura das evidências.
+
+\clearpage
+\phantomsection
+\addcontentsline{toc}{chapter}{Referências}
+\chapter*{Referências}
+\raggedright\noindent [1] Ceschia, S., Da Ros, F., Di Gaspero, L. e Schaerf, A. \emph{Revisiting Local Search for Curriculum-Based Course Timetabling Repository}. Universidade de Udine, 2026. GitHub. Instância \path{instances/comp/comp01.ectt}, revisão \codigo{9cb3eb6}. Disponível em \url{https://github.com/iolab-uniud/cb-ctt}. \href{https://github.com/iolab-uniud/cb-ctt/blob/9cb3eb63040241fd1954ba49abcaba64461702f6/instances/comp/comp01.ectt}{Acesso ao arquivo utilizado}. Acesso em 2 de dezembro de 2026.
+\par\medskip\noindent [2] Ceschia, S., Da Ros, F., Di Gaspero, L. e Schaerf, A. \emph{Revisiting Local Search for Curriculum-Based Course Timetabling}. Computers \& Operations Research, 2026. \href{https://github.com/iolab-uniud/cb-ctt\#citation}{Referência indicada pelo fornecedor}.
+\end{document}
